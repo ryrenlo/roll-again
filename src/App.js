@@ -12,12 +12,17 @@ function App() {
       alert("Please select a dice.");
       return;
     }
+    var tempTotal = 0;
     setTotal(0);
+    var tempResult = [];
     for (var i = 0; i < Rolls; i++) {
       var j = Math.ceil(Math.random() * Selected);
-      console.log(j);
-      setTotal((prev) => prev + j);
+      tempResult.push(j)
+      tempTotal += j;
     }
+    setTotal(tempTotal);
+    console.log(Total)
+    setResult(tempResult)
   }
   return (
     <div className="App">
@@ -61,7 +66,7 @@ function App() {
         <button className="roll-btn" onClick={Roll}>
           Roll
         </button>
-        <h2>Result(s):{Result}</h2>
+        <h2>Result(s): {Result.join(",")}</h2>
         <h2>Total:{Total}</h2>
       </div>
     </div>
