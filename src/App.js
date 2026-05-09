@@ -1,5 +1,5 @@
 import "./App.css";
-import { useRef, useEffect, useState } from "react";
+import { useState } from "react";
 import Dimg from "./Dimg";
 
 function App() {
@@ -8,7 +8,7 @@ function App() {
   const [Rolls, setRolls] = useState(1);
   const [Selected, setSelected] = useState(0);
   function Roll() {
-    if (Selected == 0) {
+    if (Selected === 0) {
       alert("Please select a dice.");
       return;
     }
@@ -17,12 +17,11 @@ function App() {
     var tempResult = [];
     for (var i = 0; i < Rolls; i++) {
       var j = Math.ceil(Math.random() * Selected);
-      tempResult.push(j)
+      tempResult.push(j);
       tempTotal += j;
     }
     setTotal(tempTotal);
-    console.log(Total)
-    setResult(tempResult)
+    setResult(tempResult);
   }
   return (
     <div className="App">
